@@ -1,0 +1,35 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    container: fedora:44
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - name: Install the tools
+        run: >-
+          dnf -y install --setopt=install_weak_deps=False
+          git unzip gcc rust cargo clippy rustfmt systemd rpm-build systemd-rpm-macros
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - name: Build the packages
+        run: scripts/build-rpms
+      - name: Install them
+        run: dnf -y install --setopt=install_weak_deps=False ~/rpmbuild/RPMS/*/*.rpm
