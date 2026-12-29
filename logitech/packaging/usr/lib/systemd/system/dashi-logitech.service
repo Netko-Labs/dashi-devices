@@ -1,6 +1,6 @@
 [Unit]
 Description=Logitech mice for Dashi (dev.dashi.Mice1)
-Documentation=https://github.com/Netko-Labs/dashiOS/blob/main/docs/hardware.md
+Documentation=https://github.com/Netko-Labs/dashi-devices/blob/main/logitech/README.md
 
 [Service]
 Type=dbus
@@ -11,8 +11,7 @@ ExecStart=/usr/libexec/dashi/dashi-logitech serve
 #
 # It opens /dev/hidraw*, which are root's, so it runs as root; with no
 # capability, no other device, and nothing to write but its state directory.
-# This unit scores 1.1 on `systemd-analyze security` (scripts/check-units.ts
-# holds it at 5.0 or better; docs/hardware.md, "The service's sandbox").
+# It scores 1.1 on `systemd-analyze security`; `bun run check` holds it at 5.0 or better.
 StateDirectory=dashi-logitech
 StateDirectoryMode=0700
 UMask=0077
