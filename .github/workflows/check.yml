@@ -24,6 +24,8 @@ jobs:
           dnf -y install --setopt=install_weak_deps=False
           git unzip gcc rust cargo clippy rustfmt systemd rpm-build systemd-rpm-macros
       - uses: actions/checkout@v5
+      # checkout trusts the workspace for its own steps only, and here it isn't root's.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json

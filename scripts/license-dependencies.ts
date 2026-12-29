@@ -26,7 +26,7 @@ interface Crate {
 function linked(driver: Driver): Crate[] {
   const tree = Bun.spawnSync(
     // biome-ignore format: one flag and its value to a line reads worse
-    ['cargo', 'tree', '--locked', '-p', driver.name, '-e', 'normal', '--target', 'all', '--prefix', 'none', '--format', '{p}|{l}'],
+    ['cargo', 'tree', '--color', 'never', '--locked', '-p', driver.name, '-e', 'normal', '--target', 'all', '--prefix', 'none', '--format', '{p}|{l}'],
     { cwd: ROOT, stderr: 'inherit' },
   );
   if (!tree.success) throw new Error(`cargo tree -p ${driver.name} failed`);
