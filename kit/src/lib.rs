@@ -1,5 +1,6 @@
-//! What a hardware driver shares with dashi-hardware: the sysfs tree (real or
-//! a fixture), the outcome of a request, and the polkit check.
+//! What Dashi's device services share, dashiOS's dashi-hardware and the drivers
+//! here: the sysfs tree (real or a fixture), the outcome of a request, and the
+//! polkit check.
 pub mod error;
 pub mod polkit;
 pub mod sysfs;

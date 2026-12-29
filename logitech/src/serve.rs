@@ -100,7 +100,7 @@ impl Mice1 {
             .map_err(to_fdo)
     }
 
-    /// Give a button of model `id` an action (docs/hardware.md, "Mice").
+    /// Give a button of model `id` an action (dashiOS's docs/hardware.md, "Mice").
     async fn set_button(
         &self,
         id: String,

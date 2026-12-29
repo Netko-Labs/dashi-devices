@@ -1,4 +1,4 @@
-//! dashi-logitech: Logitech mice over HID++ (docs/hardware.md, "Mice"), a
+//! dashi-logitech: Logitech mice over HID++ (README.md), a
 //! service and a package of its own. `serve` takes `dev.dashi.Mice1` on the
 //! system bus; anything else is the CLI, for trying a mouse by hand.
 

@@ -1,4 +1,4 @@
-//! `Mice.List()`'s JSON (docs/hardware.md, "Mice"): who drives the mice,
+//! `Mice.List()`'s JSON (dashiOS's docs/hardware.md, "Mice"): who drives the mice,
 //! and each connected one with what it has. A setting shows what Dashi
 //! set, else what the mouse said; no serial number or unit id is read out.
 

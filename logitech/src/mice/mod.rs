@@ -1,4 +1,4 @@
-//! Logitech mice over HID++ 2.0 (docs/hardware.md, "Mice"): a Bolt or
+//! Logitech mice over HID++ 2.0 (README.md): a Bolt or
 //! Unifying receiver's paired mice, and mice on Bluetooth. DPI, SmartShift,
 //! the wheel, the thumb wheel, Easy-Switch, the battery, and buttons
 //! diverted to an action the shell carries out (the gesture button is
