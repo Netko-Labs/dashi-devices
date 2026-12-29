@@ -1,5 +1,5 @@
 # dashi-logitech: the libraries linked or bundled, and their licenses.
-# Written by spin/license-dependencies from the lockfile; edit nothing here.
+# Written by scripts/license-dependencies.ts from the lockfile; edit nothing here.
 
 async-broadcast-0.7.2: MIT OR Apache-2.0
 async-channel-2.5.0: Apache-2.0 OR MIT
@@ -14,7 +14,6 @@ async-trait-0.1.92: MIT OR Apache-2.0
 atomic-waker-1.1.2: Apache-2.0 OR MIT
 bitflags-2.13.2: MIT OR Apache-2.0
 blocking-1.7.0: Apache-2.0 OR MIT
-bumpalo-3.20.3: MIT OR Apache-2.0
 cfg-if-1.0.5: MIT OR Apache-2.0
 concurrent-queue-2.5.0: Apache-2.0 OR MIT
 crossbeam-utils-0.8.23: MIT OR Apache-2.0
@@ -29,19 +28,14 @@ fastrand-2.5.0: Apache-2.0 OR MIT
 futures-core-0.3.34: MIT OR Apache-2.0
 futures-io-0.3.34: MIT OR Apache-2.0
 futures-lite-2.6.1: Apache-2.0 OR MIT
-futures-macro-0.3.34: MIT OR Apache-2.0
-futures-task-0.3.34: MIT OR Apache-2.0
-futures-util-0.3.34: MIT OR Apache-2.0
 getrandom-0.4.3: MIT OR Apache-2.0
 hashbrown-0.17.1: MIT OR Apache-2.0
 hermit-abi-0.5.3: MIT OR Apache-2.0
 hex-0.4.3: MIT OR Apache-2.0
 indexmap-2.14.2: Apache-2.0 OR MIT
 itoa-1.0.18: MIT OR Apache-2.0
-js-sys-0.3.107: MIT OR Apache-2.0
 libc-0.2.191: MIT OR Apache-2.0
 linux-raw-sys-0.12.1: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-log-0.4.35: MIT OR Apache-2.0
 memchr-2.8.3: Unlicense OR MIT
 memoffset-0.9.1: MIT
 once_cell-1.21.4: MIT OR Apache-2.0
@@ -74,11 +68,6 @@ tracing-core-0.1.36: MIT
 uds_windows-1.2.1: MIT
 unicode-ident-1.0.27: (MIT OR Apache-2.0) AND Unicode-3.0
 uuid-1.29.0: Apache-2.0 OR MIT
-valuable-0.1.1: MIT
-wasm-bindgen-0.2.130: MIT OR Apache-2.0
-wasm-bindgen-macro-0.2.130: MIT OR Apache-2.0
-wasm-bindgen-macro-support-0.2.130: MIT OR Apache-2.0
-wasm-bindgen-shared-0.2.130: MIT OR Apache-2.0
 windows-link-0.2.1: MIT OR Apache-2.0
 windows-sys-0.61.2: MIT OR Apache-2.0
 winnow-1.0.4: MIT
@@ -93,7 +82,7 @@ zvariant_utils-4.2.0: MIT
 
 # Notices
 
-# These packages carry no license file in their sources; their license is the one named above: r-efi-6.0.0, valuable-0.1.1
+# These packages carry no license file in their sources; their license is the one named above: r-efi-6.0.0
 
 ==============================================================================
 LICENSE-APACHE: async-broadcast-0.7.2
@@ -317,7 +306,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-LICENSE-APACHE: async-channel-2.5.0, async-executor-1.14.1, async-io-2.6.0, async-lock-3.5.0, async-process-2.5.0, async-recursion-1.2.0, async-signal-0.2.14, async-task-4.7.1, atomic-waker-1.1.2, bitflags-2.13.2, blocking-1.7.0, bumpalo-3.20.3, cfg-if-1.0.5, concurrent-queue-2.5.0, crossbeam-utils-0.8.23, equivalent-1.0.3, errno-0.3.14, event-listener-5.4.2, event-listener-strategy-0.5.4, fastrand-2.5.0, futures-lite-2.6.1, hashbrown-0.17.1, hermit-abi-0.5.3, indexmap-2.14.2, js-sys-0.3.107, linux-raw-sys-0.12.1, log-0.4.35, once_cell-1.21.4, ordered-stream-0.2.0, parking-2.2.1, piper-0.2.5, polling-3.11.0, rustix-1.1.6, signal-hook-registry-1.4.8, tempfile-3.27.0, uuid-1.29.0, wasm-bindgen-0.2.130, wasm-bindgen-macro-0.2.130, wasm-bindgen-macro-support-0.2.130, wasm-bindgen-shared-0.2.130
+LICENSE-APACHE: async-channel-2.5.0, async-executor-1.14.1, async-io-2.6.0, async-lock-3.5.0, async-process-2.5.0, async-recursion-1.2.0, async-signal-0.2.14, async-task-4.7.1, atomic-waker-1.1.2, bitflags-2.13.2, blocking-1.7.0, cfg-if-1.0.5, concurrent-queue-2.5.0, crossbeam-utils-0.8.23, equivalent-1.0.3, errno-0.3.14, event-listener-5.4.2, event-listener-strategy-0.5.4, fastrand-2.5.0, futures-lite-2.6.1, hashbrown-0.17.1, hermit-abi-0.5.3, indexmap-2.14.2, linux-raw-sys-0.12.1, once_cell-1.21.4, ordered-stream-0.2.0, parking-2.2.1, piper-0.2.5, polling-3.11.0, rustix-1.1.6, signal-hook-registry-1.4.8, tempfile-3.27.0, uuid-1.29.0
 ==============================================================================
 
                               Apache License
@@ -782,7 +771,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-LICENSE-MIT: bitflags-2.13.2, log-0.4.35
+LICENSE-MIT: bitflags-2.13.2
 ==============================================================================
 
 Copyright (c) 2014 The Rust Project Developers
@@ -812,37 +801,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-LICENSE-MIT: bumpalo-3.20.3
-==============================================================================
-
-Copyright (c) 2019 Nick Fitzgerald
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-==============================================================================
-LICENSE-MIT: cfg-if-1.0.5, js-sys-0.3.107, wasm-bindgen-0.2.130, wasm-bindgen-macro-0.2.130, wasm-bindgen-macro-support-0.2.130, wasm-bindgen-shared-0.2.130
+LICENSE-MIT: cfg-if-1.0.5
 ==============================================================================
 
 Copyright (c) 2014 Alex Crichton
@@ -1170,7 +1129,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-LICENSE-APACHE: futures-core-0.3.34, futures-io-0.3.34, futures-macro-0.3.34, futures-task-0.3.34, futures-util-0.3.34
+LICENSE-APACHE: futures-core-0.3.34, futures-io-0.3.34
 ==============================================================================
 
                               Apache License
@@ -1377,7 +1336,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ==============================================================================
-LICENSE-MIT: futures-core-0.3.34, futures-io-0.3.34, futures-macro-0.3.34, futures-task-0.3.34, futures-util-0.3.34
+LICENSE-MIT: futures-core-0.3.34, futures-io-0.3.34
 ==============================================================================
 
 Copyright (c) 2016 Alex Crichton

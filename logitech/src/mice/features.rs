@@ -1,4 +1,4 @@
-//! The allowlist (docs/hardware.md, "Mice"): the HID++ 2.0 features Dashi
+//! The allowlist (README.md): the HID++ 2.0 features Dashi
 //! speaks to a mouse, and of each only the functions named here. A `Call`
 //! is the only way to make a request, and it refuses anything else, so a
 //! firmware update, a reset, pairing, unpairing, onboard memory or a

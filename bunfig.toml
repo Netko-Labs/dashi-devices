@@ -1,0 +1,3 @@
+[install]
+# The SDK's peers are for applets that draw; the tests import its parsers.
+peer = false

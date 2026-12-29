@@ -4,7 +4,7 @@
 
 use serde_json::{Value, json};
 
-/// The 3S's thumb gesture button: Overview by default (D1673).
+/// The 3S's thumb gesture button: Overview by default (dashiOS's D1673).
 pub(crate) const GESTURE_BUTTON: u16 = 0x00C3;
 /// The left and right buttons: never diverted, so the mouse always clicks.
 pub(crate) const PRIMARY_BUTTONS: [u16; 2] = [0x0050, 0x0051];

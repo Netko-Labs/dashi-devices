@@ -1,7 +1,7 @@
 //! What Dashi sets on a model of mouse, kept in `mice.json` and sent again
 //! each time one connects or wakes; a setting never set is left as the
 //! mouse has it. A button's action is a name the shell carries out
-//! (docs/hardware.md, "Mice"): the service only diverts the button and
+//! (dashiOS's docs/hardware.md, "Mice"): the service only diverts the button and
 //! says what it did.
 
 use std::collections::BTreeMap;

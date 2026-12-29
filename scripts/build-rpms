@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# scripts/build-rpms [folder...]: the drivers' RPMs from this checkout's HEAD (default: every driver).
+# They land in ~/rpmbuild/RPMS beside dashiOS's own, where its spin/build-image looks for packages.
+set -euo pipefail
+cd -- "$(dirname -- "$(readlink -f -- "$0")")/.."
+
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "build-rpms: the tree has uncommitted changes; packages are built from HEAD" >&2
+  exit 1
+fi
+top=${RPMBUILD_TOP:-$HOME/rpmbuild}
+mkdir -p "$top"/{SOURCES,SPECS}
+# The commit's UTC time sorts two builds of one version; its hash names the source.
+build=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d.%H%M%S).$(git rev-parse --short=7 HEAD)
+
+folders=("$@")
+if [ ${#folders[@]} -eq 0 ]; then
+  for spec in */packaging/*.spec; do folders+=("${spec%%/*}"); done
+fi
+for folder in "${folders[@]}"; do
+  spec=$(echo "$folder"/packaging/*.spec)
+  version=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$folder/Cargo.toml")~beta.$build
+  source=dashi-devices-$version
+  git archive --format=tar.gz --prefix="$source/" -o "$top/SOURCES/$source.tar.gz" HEAD
+  # Both go into the spec itself, so the source RPM rebuilds anywhere (COPR).
+  staged=$top/SPECS/$(basename "$spec")
+  { printf '%%global driver_version %s\n%%global driver_source %s\n' "$version" "$source"; cat "$spec"; } > "$staged"
+  rpmbuild -ba "$staged" --define "_topdir $top"
+done

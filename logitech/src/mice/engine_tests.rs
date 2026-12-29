@@ -213,15 +213,15 @@ fn easy_switch_goes_to_a_host_the_mouse_has() {
     until(|| rig.fake.state().host == 1);
 }
 
-/// `List()` for the 3S is `data/fixtures/mx-master-3s/list.json`, which the
-/// applet SDK's test parses; a change writes it again and fails until committed.
+/// `List()` for the 3S is `fixtures/mx-master-3s/list.json`, which
+/// `test/` reads with Dashi's own parser; a change writes it again and fails until committed.
 #[test]
 fn the_list_is_the_committed_fixture() {
     let rig = rig(false);
     rig.mice.drive(":1.42", "").unwrap();
     until(|| online(&rig));
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../data/fixtures/mx-master-3s/list.json");
+    let path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/mx-master-3s/list.json");
     let now = format!(
         "{}\n",
         serde_json::to_string_pretty(&rig.mice.json()).unwrap()
@@ -229,7 +229,7 @@ fn the_list_is_the_committed_fixture() {
     let committed = fs::read_to_string(&path).unwrap_or_default();
     if committed != now {
         fs::write(&path, &now).unwrap();
-        panic!("data/fixtures/mx-master-3s/list.json was out of date: written again, commit it");
+        panic!("fixtures/mx-master-3s/list.json was out of date: written again, commit it");
     }
 }
 

@@ -117,20 +117,17 @@ pub mod testing {
         pub fn empty() -> Self {
             static NEXT: AtomicU32 = AtomicU32::new(0);
             let n = NEXT.fetch_add(1, Ordering::Relaxed);
-            let path = std::env::temp_dir()
-                .join(format!("dashi-hardware-test-{}-{n}", std::process::id()));
+            let path =
+                std::env::temp_dir().join(format!("dashi-device-test-{}-{n}", std::process::id()));
             let _ = fs::remove_dir_all(&path);
             fs::create_dir_all(&path).expect("test: the temporary directory can be made");
             Self { path }
         }
 
-        /// A copy of `data/fixtures/<name>`.
-        pub fn fixture(name: &str) -> Self {
+        /// A copy of the captured tree at `source`.
+        pub fn copy_of(source: impl AsRef<Path>) -> Self {
             let tree = Self::empty();
-            let source = Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("../../data/fixtures")
-                .join(name);
-            copy_dir(&source, &tree.path);
+            copy_dir(source.as_ref(), &tree.path);
             tree
         }
 

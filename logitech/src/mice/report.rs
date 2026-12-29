@@ -1,4 +1,4 @@
-//! HID++ reports as they cross a hidraw node (docs/hardware.md, "Mice"):
+//! HID++ reports as they cross a hidraw node (README.md):
 //! the short report (id 0x10, 7 bytes) and the long one (id 0x11, 20
 //! bytes), each `[id, device, feature index or sub id, function and
 //! software id or address, parameters…]`. Written from Logitech's HID++ 2.0
