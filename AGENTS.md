@@ -8,6 +8,9 @@ file.
 - **`kit/` runs inside a root service that sets CPU voltage** (`dashi-hardware`). It changes only
   for something two services need, and dashiOS then moves its pinned commit.
 - **Never touch real hardware in a test.** Services take `--sysfs-root` and answer from `fixtures/`.
+- **An applet only asks its driver.** It runs in Dashi's sandbox with the permissions in its
+  `applet.json`; what a device can do, and every check, stays in the driver. Colours and sizes come
+  from `@dashios/ui`, and a visible change gets a mockup the owner has seen first.
 - **A driver leaves the device as it came** when it is stopped or removed.
 - A device is reached through an allowlist of calls, never raw: no firmware, no pairing, no
   persistent writes.

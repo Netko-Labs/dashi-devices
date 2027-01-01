@@ -5,6 +5,7 @@ Unifying receiver or straight over Bluetooth: speed, wheel, buttons, battery and
 
 It answers `dev.dashi.Mice1`, whose methods, signals and JSON are in dashiOS's
 [`docs/hardware.md`, "Mice"](https://github.com/Netko-Labs/dashiOS/blob/main/docs/hardware.md#mice).
+Its controls are an applet, [`applet/`](applet/README.md).
 
 | | |
 | --- | --- |

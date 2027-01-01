@@ -6,9 +6,21 @@
       "name": "dashi-devices",
       "devDependencies": {
         "@biomejs/biome": "^2.3.0",
-        "@dashios/sdk": "0.10.1-next.6",
+        "@dashios/sdk": "0.10.1-next.9",
         "@types/bun": "^1.3.0",
         "typescript": "^5.9.0",
+      },
+    },
+    "logitech/applet": {
+      "name": "logitech-control",
+      "dependencies": {
+        "@dashios/sdk": "0.10.1-next.9",
+        "@dashios/ui": "0.10.1-next.6",
+        "@mirinjs/metal": "0.1.0-alpha.15",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@types/react": "^19.2.0",
       },
     },
   },
@@ -35,15 +47,15 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.6.12", "", { "os": "win32", "cpu": "x64" }, "sha512-qhKrlRlhBo0gnkcWEgewBMBnq9Czv79vZvywR6PtVPO72KLdLF5pjsL+tOSSxXeCtHCCjObsEg+RLjF3L33sNw=="],
 
-    "@dashios/schema": ["@dashios/schema@0.10.1-next.3", "", {}, "sha512-7GS7gD05yzmchkFqwnuVmMlpUag9Nf3UNEyKvYPjUb1AjEwWrLG1i/FbViHQ98ouIeXb/uO/kn/nyZ1/8c1E+A=="],
+    "@dashios/schema": ["@dashios/schema@0.10.1-next.4", "", {}, "sha512-bZCVCanUhONzAqvuk7iW7u3zL3OoSIKMKwXGZPYucjreuMGI8Pqz7AVRZzk7GIiX3og35dmrVCAQssbfNIBeKA=="],
 
-    "@dashios/sdk": ["@dashios/sdk@0.10.1-next.6", "", { "dependencies": { "@dashios/schema": "0.10.1-next.3", "@types/react-reconciler": "^0.32.0", "react-reconciler": "^0.33.0" }, "peerDependencies": { "@dashios/ui": "0.10.1-next.4", "@mirinjs/metal": "0.1.0-alpha.2", "react": "^19.2.0" }, "bin": { "dashi-applet": "src/cli/main.ts" } }, "sha512-2u9Cm+jfXr2gzQRglUjLY/6tAtCZbGxIMr/E8d21tsz0MFla9KezxP0oWktK/j4l2kuO9AVSZ0zhtE7spYijrQ=="],
+    "@dashios/sdk": ["@dashios/sdk@0.10.1-next.9", "", { "dependencies": { "@dashios/schema": "0.10.1-next.4", "@types/react-reconciler": "^0.32.0", "react-reconciler": "^0.33.0" }, "peerDependencies": { "@dashios/ui": "0.10.1-next.6", "@mirinjs/metal": "0.1.0-alpha.15", "react": "^19.2.0" }, "bin": { "dashi-applet": "src/cli/main.ts" } }, "sha512-1uVpL26RD3r90S4o6dxGh/CxnjVZM0/9HXq/QVWJbO1YxJExAUfCZlgK1cxHavv/SMRjzTFdTk8sKTvmuNlQbg=="],
 
-    "@dashios/ui": ["@dashios/ui@0.10.1-next.4", "", { "dependencies": { "@mirinjs/metal": "0.1.0-alpha.2", "@mirinjs/metal-ui": "0.2.0-alpha.2", "react": "^19.2.0" } }, "sha512-Je864fb4bG4ey0Y/MZ48xDUrH+DQVXjLbKPgWshzhmxAYMIniqkw1+rImO+4Wi2kLX0t47GLaXucqLOXOpAmpA=="],
+    "@dashios/ui": ["@dashios/ui@0.10.1-next.6", "", { "dependencies": { "@mirinjs/metal": "0.1.0-alpha.15", "@mirinjs/metal-ui": "0.2.0-alpha.15", "react": "^19.2.0" } }, "sha512-5BrReBGBh0wqU9q5nHoijHuQ2XfdFp8bgX6Ye9u3pAC4ZOjmoBCT2YxYSjwzS7sFPGyZrw0F/huuOqehCJMqOg=="],
 
-    "@mirinjs/metal": ["@mirinjs/metal@0.1.0-alpha.2", "", { "dependencies": { "@types/react-reconciler": "^0.32.0", "react-reconciler": "^0.33.0" }, "peerDependencies": { "react": "^19.0.0" }, "bin": { "mirin-metal": "src/cli.ts" } }, "sha512-lxMpyimMPKF8j+fMcPrDM9m60YkPaREXiXPx7r0v7NmYkNHB2rdDtsHYPm/tW8Tg7BSdcqt8JWVLEQkNlBaETw=="],
+    "@mirinjs/metal": ["@mirinjs/metal@0.1.0-alpha.15", "", { "dependencies": { "@types/react-reconciler": "^0.32.0", "react-reconciler": "^0.33.0" }, "peerDependencies": { "react": "^19.0.0" }, "bin": { "mirin-metal": "src/cli.ts" } }, "sha512-ffNGpzLJPOO8LQkhUhdqIsdmuen9vEq2tRfvr9kaydezfmNdW0f8jy+UjOkUeNa2pRQElVe0IpGGr2YLptYXZQ=="],
 
-    "@mirinjs/metal-ui": ["@mirinjs/metal-ui@0.2.0-alpha.2", "", { "dependencies": { "@mirinjs/metal": "0.1.0-alpha.2", "lucide": "1.64.0" }, "peerDependencies": { "react": "^19.0.0" } }, "sha512-oD/5H4sPRm7aCHwIWDz6EW08av8FodYUJ1XsiqljRmoLJoZpRytJt9baBFBGp8r6VjYFwqsmPDSAfW73v2dMEA=="],
+    "@mirinjs/metal-ui": ["@mirinjs/metal-ui@0.2.0-alpha.15", "", { "dependencies": { "@mirinjs/metal": "0.1.0-alpha.15", "lucide": "1.64.0" }, "peerDependencies": { "react": "^19.0.0" } }, "sha512-S9BKHtVTeTyO155DULnE/deDEGtzJGzIHTBiNnZiFb9CBWm6cLVKQgoY02Hdr+GZWq4v58G8VNiG6bLbZz3RcQ=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
@@ -56,6 +68,8 @@
     "bun-types": ["bun-types@1.5.0", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="],
 
     "csstype": ["csstype@3.2.4", "", {}, "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ=="],
+
+    "logitech-control": ["logitech-control@workspace:logitech/applet"],
 
     "lucide": ["lucide@1.64.0", "", {}, "sha512-2k481p+2dnI88E5chX8D1niwJzar/0EMFZwS93E/umHVxl+Po5uoDIGuo64Ij3a35YaD1J6EsWulDzKaod5wOw=="],
 
