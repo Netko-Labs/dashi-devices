@@ -87,6 +87,7 @@ fn mouse(view: &View, saved: Option<&MouseSettings>) -> Value {
         "hiResScroll": caps.wheel.map(|w| set.hi_res_scroll.unwrap_or(w.hi_res())),
         "invertScroll": caps.wheel.map(|w| set.invert_scroll.unwrap_or(w.inverted())),
         "invertThumbWheel": caps.thumb_wheel.map(|t| set.invert_thumb_wheel.unwrap_or(t.inverted)),
+        "thumbWheel": caps.thumb_wheel.map(|_| set.thumb_wheel()),
         "hosts": caps.hosts.as_ref().map(|h| json!({"count": h.count, "current": h.current, "paired": h.paired})),
         "buttons": buttons,
     })

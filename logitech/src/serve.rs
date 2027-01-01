@@ -47,7 +47,7 @@ impl Mice1 {
     }
 }
 
-/// A `Set` value: a boolean or an integer of any width.
+/// A `Set` value: a boolean, an integer of any width, or a name.
 fn input(value: &Value<'_>) -> Option<Input> {
     let value = match value {
         Value::Value(inner) => inner.as_ref(),
@@ -62,6 +62,7 @@ fn input(value: &Value<'_>) -> Option<Input> {
         Value::I32(n) => Input::Int(i64::from(*n)),
         Value::I64(n) => Input::Int(*n),
         Value::U64(n) => Input::Int(i64::try_from(*n).unwrap_or(i64::MAX)),
+        Value::Str(s) => Input::Text(s.to_string()),
         _ => return None,
     })
 }
@@ -89,7 +90,9 @@ impl Mice1 {
                 input(&values[key])
                     .map(|value| (key.clone(), value))
                     .ok_or_else(|| {
-                        fdo::Error::InvalidArgs(format!("{key}: expected a boolean or a number"))
+                        fdo::Error::InvalidArgs(format!(
+                            "{key}: expected a boolean, a number or a name"
+                        ))
                     })
             })
             .collect::<fdo::Result<Vec<_>>>()?;

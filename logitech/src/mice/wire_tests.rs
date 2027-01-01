@@ -62,11 +62,12 @@ fn a_control_is_never_persistent_or_remapped() {
 }
 
 #[test]
-fn the_wheels_stay_the_mouses_own() {
+fn the_wheel_stays_the_mouses_own_and_the_thumb_wheel_is_only_diverted() {
     assert!(Call::new(Feature::HiResWheel, 2, &[0x03, 0, 0]).is_err());
     assert!(Call::new(Feature::HiResWheel, 2, &[0x06, 0, 0]).is_ok());
-    assert!(Call::new(Feature::ThumbWheel, 2, &[0x01, 0, 0]).is_err());
-    assert!(Call::new(Feature::ThumbWheel, 2, &[0x00, 1, 0]).is_ok());
+    assert!(Call::new(Feature::ThumbWheel, 2, &[0x01, 1, 0]).is_ok());
+    assert!(Call::new(Feature::ThumbWheel, 2, &[0x02, 0, 0]).is_err());
+    assert!(Call::new(Feature::ThumbWheel, 3, &[]).is_err());
 }
 
 #[test]
@@ -94,6 +95,7 @@ fn probing_and_setting_the_3s_touches_only_the_allowlist() {
             hi_res_scroll: Some(true),
             invert_scroll: Some(true),
             invert_thumb_wheel: Some(true),
+            thumb_wheel: Some("volume".to_owned()),
             buttons: [("53".to_owned(), "desktop-previous".to_owned())].into(),
         };
         let diverted = apply::apply(&mut session, &mut mouse, &settings, &Default::default());

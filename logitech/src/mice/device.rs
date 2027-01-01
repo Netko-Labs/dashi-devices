@@ -115,10 +115,11 @@ pub(crate) fn read_caps(session: &mut Session, mouse: &Mouse) -> Caps {
             .map(|r| caps::Wheel::from_reply(&r));
     }
     if has(Feature::ThumbWheel) {
+        let info = mouse.call(session, Feature::ThumbWheel, 0, &[]);
         caps.thumb_wheel = mouse
             .call(session, Feature::ThumbWheel, 1, &[])
             .ok()
-            .map(|r| caps::ThumbWheel::from_reply(&r));
+            .map(|status| caps::ThumbWheel::from_reply(&status, &info.unwrap_or_default()));
     }
     if has(Feature::Controls) {
         caps.controls = read_controls(session, mouse).unwrap_or_default();

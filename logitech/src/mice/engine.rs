@@ -48,6 +48,33 @@ impl Inner {
         }
     }
 
+    /// Edit what is saved for model `key` and leave word for each one connected.
+    pub(crate) fn change(
+        &self,
+        key: &str,
+        edit: impl FnOnce(&mut MouseSettings) -> Result<(), String>,
+    ) -> Result<Value, OpError> {
+        let mut state = self.state();
+        let mut settings = state.settings.get(key).cloned().unwrap_or_default();
+        edit(&mut settings).map_err(OpError::Invalid)?;
+        state.settings.insert(key.to_owned(), settings);
+        self.store
+            .save(&state.settings)
+            .map_err(|e| OpError::Io(format!("the mice's settings weren't saved: {e}")))?;
+        for (node, _) in state
+            .mice
+            .iter()
+            .filter(|(_, view)| view.key == key)
+            .map(|(id, _)| id.clone())
+            .collect::<Vec<_>>()
+        {
+            if let Some(queue) = state.nodes.get(&node) {
+                queue.pending().apply.insert(key.to_owned());
+            }
+        }
+        Ok(json::mouse_of(&state, key))
+    }
+
     /// A diverted button's event, to the session that drives the mice and no one else.
     pub(crate) fn button(&self, event: &Value) {
         let Driver::Dashi(owner) = self.state().driver.clone() else {
@@ -209,7 +236,7 @@ impl Mice {
     /// Change settings of model `key`: checked, saved, sent to each one connected.
     pub(crate) fn set(&self, key: &str, values: &[(String, Input)]) -> Result<Value, OpError> {
         let caps = self.caps_of(key)?;
-        self.change(key, |settings| {
+        self.inner.change(key, |settings| {
             values
                 .iter()
                 .try_for_each(|(name, input)| settings::put(settings, &caps, name, input))
@@ -224,36 +251,9 @@ impl Mice {
         action: &str,
     ) -> Result<Value, OpError> {
         let caps = self.caps_of(key)?;
-        self.change(key, |settings| {
+        self.inner.change(key, |settings| {
             settings::put_button(settings, &caps, control, action)
         })
-    }
-
-    fn change(
-        &self,
-        key: &str,
-        edit: impl FnOnce(&mut MouseSettings) -> Result<(), String>,
-    ) -> Result<Value, OpError> {
-        let mut state = self.inner.state();
-        let mut settings = state.settings.get(key).cloned().unwrap_or_default();
-        edit(&mut settings).map_err(OpError::Invalid)?;
-        state.settings.insert(key.to_owned(), settings);
-        self.inner
-            .store
-            .save(&state.settings)
-            .map_err(|e| OpError::Io(format!("the mice's settings weren't saved: {e}")))?;
-        for (node, _) in state
-            .mice
-            .iter()
-            .filter(|(_, view)| view.key == key)
-            .map(|(id, _)| id.clone())
-            .collect::<Vec<_>>()
-        {
-            if let Some(queue) = state.nodes.get(&node) {
-                queue.pending().apply.insert(key.to_owned());
-            }
-        }
-        Ok(json::mouse_of(&state, key))
     }
 
     /// Switch the connected mouse of model `key` to its host `host` (from 0): now, not saved.

@@ -16,15 +16,15 @@ use super::settings::Input;
 use crate::sysfs::Sysfs;
 use crate::sysfs::testing::TempTree;
 
-struct Rig {
+pub(super) struct Rig {
     _tree: TempTree,
-    fake: FakeMouse,
-    mice: Mice,
-    buttons: Arc<Mutex<Vec<(String, Value)>>>,
+    pub(super) fake: FakeMouse,
+    pub(super) mice: Mice,
+    pub(super) buttons: Arc<Mutex<Vec<(String, Value)>>>,
 }
 
 /// A 3S on Bluetooth (hidraw4) or behind a Bolt receiver (hidraw2).
-fn rig(bolt: bool) -> Rig {
+pub(super) fn rig(bolt: bool) -> Rig {
     let tree = TempTree::empty();
     let (node, uevent) = if bolt {
         ("hidraw2", "HID_ID=0003:0000046D:0000C548")
@@ -61,7 +61,7 @@ fn rig(bolt: bool) -> Rig {
 }
 
 /// Wait (a second at most) for `done`.
-fn until(mut done: impl FnMut() -> bool) {
+pub(super) fn until(mut done: impl FnMut() -> bool) {
     let deadline = Instant::now() + Duration::from_secs(1);
     while !done() {
         assert!(Instant::now() < deadline, "timed out");
@@ -69,7 +69,7 @@ fn until(mut done: impl FnMut() -> bool) {
     }
 }
 
-fn online(rig: &Rig) -> bool {
+pub(super) fn online(rig: &Rig) -> bool {
     rig.mice.json()["mice"]
         .as_array()
         .is_some_and(|m| m.iter().any(|m| m["online"] == true))

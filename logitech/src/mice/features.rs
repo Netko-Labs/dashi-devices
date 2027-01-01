@@ -135,8 +135,8 @@ impl Call {
             (Feature::HiResWheel, 2) if at(0) & WHEEL_TO_HIDPP != 0 => {
                 return refuse("the wheel diverted to HID++");
             }
-            (Feature::ThumbWheel, 2) if at(0) != 0 => {
-                return refuse("the thumb wheel diverted to HID++");
+            (Feature::ThumbWheel, 2) if at(0) > 1 || at(1) > 1 => {
+                return refuse("a thumb wheel mode Dashi doesn't know");
             }
             _ => {}
         }

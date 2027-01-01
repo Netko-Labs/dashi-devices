@@ -16,7 +16,7 @@ It answers `dev.dashi.Mice1`, whose methods, signals and JSON are in dashiOS's
 Until something is saved there it reads `/var/lib/dashi-hardware/mice.json`, where the settings
 were before it was a package, and never writes or removes that one.
 
-**Stopped or removed,** it first gives each mouse back the buttons it diverted. It waits three
+**Stopped or removed,** it first gives each mouse back the buttons it diverted, and its thumb wheel. It waits three
 seconds at most: a mouse that doesn't answer gets them back when it next reconnects.
 
 ## Which nodes
@@ -41,7 +41,7 @@ anything else, and `src/mice/wire_tests.rs` holds it:
 | 0x1D4B Wireless status | its event (the mouse woke or reconnected) |
 | 0x2110, 0x2111 SmartShift | get and set the ratchet |
 | 0x2121 Hi-res wheel | capabilities, get and set the mode (never the wheel to HID++) |
-| 0x2150 Thumb wheel | info, get and set (inverted only, never diverted) |
+| 0x2150 Thumb wheel | info, get and set (inverted, and diverted once it is given something to do) |
 | 0x2201 Adjustable DPI | sensors, the DPI list, get and set |
 
 The receiver is asked only its pairing register's entries (0xB5, slots 1 to 6), read-only.
@@ -53,8 +53,9 @@ receiver's connection notice, `0x1D4B`).
 
 ## Privacy and the sandbox
 
-Only what a diverted button did leaves the service, and only to the session that drives the mice.
-Ordinary clicks, movement and scrolling are never read as such: a receiver's DJ input reports
+Only what a diverted button did, and the steps of a thumb wheel given something other than
+scrolling, leave the service, and only to the session that drives the mice. Ordinary clicks,
+movement and scrolling are never read as such: a receiver's DJ input reports
 (report ids 0x20 and 0x21, keystrokes included) on the same node are dropped unread, and nothing is
 logged.
 
@@ -64,7 +65,8 @@ nothing to write but its own state. It opens a node only once the session drives
 ## By hand
 
 `dashi-logitech [set ID KEY=VALUE… | button ID CONTROL ACTION | host ID N]`, as root, drives the
-mice for a moment and prints `List()`, changing one first when told to (`set 046d:b034 dpi=1600`).
+mice for a moment and prints `List()`, changing one first when told to (`set 046d:b034 dpi=1600
+thumbWheel=volume`).
 It gives the buttons back as it ends, and the session takes them again within five seconds.
 
 `--sysfs-root logitech/fixtures/mx-master-3s` answers from a recorded 3S instead of a real mouse;
