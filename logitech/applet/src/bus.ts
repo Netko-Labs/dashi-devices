@@ -17,12 +17,16 @@ export interface BusctlResult {
   stderr: string;
 }
 
-export type BusctlRunner = (args: readonly string[]) => Promise<BusctlResult>;
+export type Bus = 'system' | 'user';
+/** Calls one method: where, its signature and its values, as `busctl call` takes them. */
+export type BusctlRunner = (bus: Bus, call: readonly string[]) => Promise<BusctlResult>;
 
 const TIMEOUT_S = 5;
 
-export const runBusctl: BusctlRunner = async (args) => {
-  const child = Bun.spawn(['busctl', `--timeout=${TIMEOUT_S}`, '--json=short', ...args], {
+export const runBusctl: BusctlRunner = async (bus, call) => {
+  const options = [`--${bus}`, `--timeout=${TIMEOUT_S}`, '--json=short'];
+  // Without `--`, busctl takes a negative number among the values for an option.
+  const child = Bun.spawn(['busctl', ...options, '--', 'call', ...call], {
     stdout: 'pipe',
     stderr: 'pipe',
   });

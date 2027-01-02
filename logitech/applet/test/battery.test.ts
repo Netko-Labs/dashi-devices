@@ -57,15 +57,27 @@ test('nothing is told when it’s off, or when the mouse doesn’t say', () => {
 
 test('the notice is one call to the session’s notifications', async () => {
   const calls: (readonly string[])[] = [];
-  const notify = notifyWith(async (args) => {
-    calls.push(args);
+  const notify = notifyWith(async (bus, call) => {
+    calls.push([bus, ...call]);
     return { code: 0, stdout: '', stderr: '' };
   });
   await notify('Low', 'Charge it soon.');
-  const [signature, ...values] = calls[0]?.slice(6) ?? [];
-  expect(calls[0]?.[0]).toBe('--user');
+  const [signature, ...values] = calls[0]?.slice(5) ?? [];
+  expect(calls[0]?.[0]).toBe('user');
   expect(signature).toBe('susssasa{sv}i');
   expect(values).toEqual(['Logitech Control', '0', '', 'Low', 'Charge it soon.', '0', '0', '-1']);
+});
+
+test('the real busctl reads the notice as a call, its -1 included', async () => {
+  const source = join(import.meta.dir, '../src/low-battery.ts');
+  const script = `import { notifyWith } from '${source}'; await notifyWith()('Low', 'Charge it.');`;
+  // A process of its own with nothing but a dead bus: Bun.spawn ignores changes to process.env, so
+  // a notice sent from this one would show on the desktop of whoever runs the tests.
+  const child = Bun.spawn([process.execPath, '-e', script], {
+    env: { PATH: process.env.PATH, DBUS_SESSION_BUS_ADDRESS: `unix:path=${folder}/no-bus` },
+    stderr: 'pipe',
+  });
+  expect(await new Response(child.stderr).text()).toContain('Failed to connect');
 });
 
 test('the choice is kept in a file, and a broken file is a fresh start', () => {

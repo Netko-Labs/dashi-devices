@@ -6,14 +6,13 @@ import {
   parseMice,
   parseMouse,
 } from '@dashios/sdk/mice';
-import { type BusctlRunner, BusError, busError, firstValue, runBusctl } from './bus.ts';
+import { type Bus, type BusctlRunner, BusError, busError, firstValue, runBusctl } from './bus.ts';
 import type { MouseSettings } from './types.ts';
 
 const TARGET = [MICE.destination, MICE.path, MICE.interface] as const;
 
 /** The system bus; `DASHI_HARDWARE_BUS=session` reaches a fake mouse on the session's (README). */
-const busFlag = (): string =>
-  process.env.DASHI_HARDWARE_BUS === 'session' ? '--user' : '--system';
+const mouseBus = (): Bus => (process.env.DASHI_HARDWARE_BUS === 'session' ? 'user' : 'system');
 
 /** `a{sv}` for busctl: the count, then each key, its type and its value. */
 export function settingsArgs(settings: MouseSettings): string[] {
@@ -30,7 +29,7 @@ export class Driver {
   constructor(private readonly run: BusctlRunner = runBusctl) {}
 
   private async call(method: string, ...args: string[]): Promise<unknown> {
-    const result = await this.run([busFlag(), 'call', ...TARGET, method, ...args]);
+    const result = await this.run(mouseBus(), [...TARGET, method, ...args]);
     if (result.code !== 0) throw busError(result.stderr);
     return firstValue(result.stdout);
   }

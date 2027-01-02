@@ -6,8 +6,8 @@ import { MX_MASTER_3S } from './fake.ts';
 
 function driverOver(answer: Partial<BusctlResult>) {
   const calls: (readonly string[])[] = [];
-  const driver = new Driver(async (args) => {
-    calls.push(args);
+  const driver = new Driver(async (bus, call) => {
+    calls.push([bus, ...call]);
     return { code: 0, stdout: '', stderr: '', ...answer };
   });
   return { driver, calls };
@@ -33,7 +33,7 @@ test('each call goes to dashi-logitech on the system bus', async () => {
   await driver.set(id, { dpi: 400 });
   await driver.setButton(id, 'c3', 'launcher');
   await driver.switchHost(id, 2);
-  const to = ['--system', 'call', MICE.destination, MICE.path, MICE.interface];
+  const to = ['system', MICE.destination, MICE.path, MICE.interface];
   expect(calls).toEqual([
     [...to, 'Set', 'sa{sv}', id, '1', 'dpi', 'u', '400'],
     [...to, 'SetButton', 'sss', id, 'c3', 'launcher'],

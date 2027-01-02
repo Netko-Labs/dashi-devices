@@ -18,7 +18,7 @@ export const notifyWith =
     const target = [NOTIFICATIONS, '/org/freedesktop/Notifications', NOTIFICATIONS, 'Notify'];
     const noActionsNorHints = ['0', '0'];
     const words = [APP_NAME, '0', '', title, body, ...noActionsNorHints, DEFAULT_TIMEOUT];
-    const { code, stderr } = await run(['--user', 'call', ...target, 'susssasa{sv}i', ...words]);
+    const { code, stderr } = await run('user', [...target, 'susssasa{sv}i', ...words]);
     if (code !== 0) console.error(`${APP_NAME}: the notification wasn’t shown: ${stderr.trim()}`);
   };
 
