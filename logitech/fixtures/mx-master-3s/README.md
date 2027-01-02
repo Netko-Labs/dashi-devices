@@ -13,7 +13,9 @@ A Logitech MX Master 3S on Bluetooth (`hidraw4`, `0005:046D:B034`), for
 - `dashi-hidpp/hidraw4.events` (made when needed): append a report as hex and
   the fake sends it, so the gesture button can be pressed without a mouse:
   `11 ff 09 00 00 c3` (held), `11 ff 09 10 00 00 ff 9c` (moved 100 up),
-  `11 ff 09 00` (let go).
+  `11 ff 09 00` (let go). The thumb wheel, once it is given something to do:
+  `11 ff 10 00 00 06` (a twentieth of a turn forward). Its resolution is a
+  guess, an MX Master 4's: nobody recorded a 3S's.
 - `list.json`: `List()` for this mouse once Dashi drives it, written by
   `cargo test` (`mice::engine_tests`) and read by `logitech/test/` with the
   parser Dashi's shell and applets use.

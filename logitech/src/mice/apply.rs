@@ -1,11 +1,11 @@
 //! Sending the saved settings to a connected mouse: each one set, and only
 //! those; the buttons with an action diverted (the gesture button with its
-//! movement, so the pointer stays put while it is held), the others left to
-//! the mouse. A failed write is logged and the rest still go.
+//! movement, so the pointer stays put while it is held) and the thumb wheel
+//! once it is given one, the others left to the mouse. A failed write is logged and the rest still go.
 
 use std::collections::BTreeSet;
 
-use super::caps::Wheel;
+use super::caps::{ThumbWheel, Wheel};
 use super::device::Mouse;
 use super::features::{
     Feature, REPORT_DIVERT, REPORT_DIVERT_VALID, REPORT_RAW_XY, REPORT_RAW_XY_VALID, WHEEL_TO_HIDPP,
@@ -13,11 +13,12 @@ use super::features::{
 use super::session::{HidppError, Session};
 use super::settings::MouseSettings;
 
-/// The controls Dashi diverted on one mouse, and which of them send movement.
+/// What Dashi diverted on one mouse: the controls, which of them send movement, and the thumb wheel.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Diverted {
     pub(crate) buttons: BTreeSet<u16>,
     pub(crate) raw_xy: BTreeSet<u16>,
+    pub(crate) thumb_wheel: bool,
 }
 
 fn log(name: &str, what: &str, result: Result<[u8; 16], HidppError>) {
@@ -47,14 +48,36 @@ pub(crate) fn apply(
         log(&name, "DPI", result);
     }
     apply_wheel(session, mouse, settings);
-    if let (Some(invert), Some(_)) = (settings.invert_thumb_wheel, mouse.caps.thumb_wheel) {
-        let result = mouse.call(session, Feature::ThumbWheel, 2, &[0, u8::from(invert), 0]);
-        if result.is_ok() {
-            mouse.caps.thumb_wheel = Some(super::caps::ThumbWheel { inverted: invert });
-        }
-        log(&name, "the thumb wheel", result);
+    let thumb_wheel = apply_thumb_wheel(session, mouse, settings, was.thumb_wheel);
+    Diverted {
+        thumb_wheel,
+        ..apply_buttons(session, mouse, settings, was)
     }
-    apply_buttons(session, mouse, settings, was)
+}
+
+/// The thumb wheel's direction and who hears it; returns whether it is diverted now.
+fn apply_thumb_wheel(
+    session: &mut Session,
+    mouse: &mut Mouse,
+    settings: &MouseSettings,
+    was: bool,
+) -> bool {
+    let Some(wheel) = mouse.caps.thumb_wheel else {
+        return false;
+    };
+    let divert = settings.roll().is_some();
+    if !divert && !was && settings.invert_thumb_wheel.is_none() {
+        return false; // the mouse's own, and never touched by Dashi
+    }
+    let inverted = settings.invert_thumb_wheel.unwrap_or(wheel.inverted);
+    let params = [u8::from(divert), u8::from(inverted), 0];
+    let result = mouse.call(session, Feature::ThumbWheel, 2, &params);
+    let ok = result.is_ok();
+    if ok {
+        mouse.caps.thumb_wheel = Some(ThumbWheel { inverted, ..wheel });
+    }
+    log(&mouse.name, "the thumb wheel", result);
+    if ok { divert } else { was }
 }
 
 /// SmartShift, the ratchet, and the wheel's resolution and direction.
@@ -142,7 +165,7 @@ fn apply_buttons(
     now
 }
 
-/// Give every button Dashi diverted back to the mouse (Dashi stops driving it).
+/// Give every button Dashi diverted, and the thumb wheel, back to the mouse (Dashi stops driving it).
 pub(crate) fn release(session: &mut Session, mouse: &Mouse, was: &Diverted) {
     for cid in &was.buttons {
         let mut flags = REPORT_DIVERT_VALID;
@@ -154,6 +177,14 @@ pub(crate) fn release(session: &mut Session, mouse: &Mouse, was: &Diverted) {
             &mouse.name,
             &format!("control {cid:x} given back"),
             mouse.call(session, Feature::Controls, 3, &[hi, lo, flags, 0, 0]),
+        );
+    }
+    if let (true, Some(wheel)) = (was.thumb_wheel, mouse.caps.thumb_wheel) {
+        let params = [0, u8::from(wheel.inverted), 0];
+        log(
+            &mouse.name,
+            "the thumb wheel given back",
+            mouse.call(session, Feature::ThumbWheel, 2, &params),
         );
     }
 }

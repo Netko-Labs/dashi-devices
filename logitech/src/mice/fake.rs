@@ -45,6 +45,8 @@ pub(crate) struct FakeState {
     pub(crate) smart_shift: [u8; 2],
     pub(crate) wheel: [u8; 3],
     pub(crate) thumb: u8,
+    /// The thumb wheel's rotation goes to HID++ (1) rather than scrolling (0).
+    pub(crate) thumb_diverted: u8,
     pub(crate) host: u8,
     /// Control id → reporting flags as last set.
     pub(crate) reporting: Vec<(u16, u8)>,
@@ -69,6 +71,7 @@ impl FakeMouse {
             smart_shift: [0x02, 0x0A],
             wheel: [0x00, 0x00, 0x00],
             thumb: 0x00,
+            thumb_diverted: 0x00,
             host: 0,
             reporting: Vec::new(),
             requests: Vec::new(),
@@ -208,10 +211,12 @@ impl FakeState {
                 self.wheel.copy_from_slice(&p[..3]);
                 self.wheel.to_vec()
             }
-            (0x2150, 1) => vec![0, self.thumb],
+            // Not recorded: an MX Master 4's resolutions, forward above 0.
+            (0x2150, 0) => vec![0, 20, 0, 120, 1, 0, 0, 0],
+            (0x2150, 1) => vec![self.thumb_diverted, self.thumb],
             (0x2150, 2) => {
-                self.thumb = p[1];
-                vec![0, self.thumb]
+                (self.thumb_diverted, self.thumb) = (p[0], p[1]);
+                vec![self.thumb_diverted, self.thumb]
             }
             _ => return None,
         })

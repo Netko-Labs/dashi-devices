@@ -9,8 +9,9 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 
 use super::caps::{Caps, GESTURE_BUTTON};
+use super::steps::{self, Roll, SCROLL, SPEED_NEXT};
 
-/// The actions a button can have, besides `shortcut:<chord>`.
+/// The actions a button can have, besides `shortcut:<chord>` and `speed-next:<dpi>,<dpi>…`.
 pub(crate) const ACTIONS: [&str; 11] = [
     "native",
     "overview",
@@ -30,7 +31,7 @@ pub(crate) const SHORTCUT: &str = "shortcut:";
 
 /// A valid action name, or why not.
 pub(crate) fn check_action(action: &str) -> Result<(), String> {
-    if ACTIONS.contains(&action) {
+    if ACTIONS.contains(&action) || steps::speeds(action).is_some() {
         return Ok(());
     }
     let chord = action.strip_prefix(SHORTCUT).unwrap_or("");
@@ -45,7 +46,7 @@ pub(crate) fn check_action(action: &str) -> Result<(), String> {
         Ok(())
     } else {
         Err(format!(
-            "“{action}” is not a button action ({}, or shortcut:KEYS)",
+            "“{action}” is not a button action ({}, shortcut:KEYS, or {SPEED_NEXT}DPI,DPI)",
             ACTIONS.join(", ")
         ))
     }
@@ -61,6 +62,7 @@ pub(crate) struct MouseSettings {
     pub(crate) hi_res_scroll: Option<bool>,
     pub(crate) invert_scroll: Option<bool>,
     pub(crate) invert_thumb_wheel: Option<bool>,
+    pub(crate) thumb_wheel: Option<String>,
     /// Control id (hex, `c3`) → action.
     pub(crate) buttons: BTreeMap<String, String>,
 }
@@ -87,11 +89,23 @@ impl MouseSettings {
         }
     }
 
+    /// What rolling the thumb wheel does, by name.
+    pub(crate) fn thumb_wheel(&self) -> &str {
+        self.thumb_wheel.as_deref().unwrap_or(SCROLL)
+    }
+
+    /// The same as steps to count; None while it scrolls.
+    pub(crate) fn roll(&self) -> Option<&'static Roll> {
+        steps::roll(self.thumb_wheel())
+    }
+
     /// Settings read back from disk, with anything invalid dropped.
     pub(crate) fn sanitized(mut self) -> Self {
         self.buttons
             .retain(|key, action| parse_control(key).is_some() && check_action(action).is_ok());
         self.smart_shift = self.smart_shift.map(|n| n.min(254));
+        self.thumb_wheel
+            .take_if(|name| steps::check_roll(name).is_err());
         self
     }
 }
@@ -101,6 +115,7 @@ impl MouseSettings {
 pub(crate) enum Input {
     Bool(bool),
     Int(i64),
+    Text(String),
 }
 
 /// Apply `key = input` to `settings`, checked and clamped against what the mouse has.
@@ -136,6 +151,12 @@ pub(crate) fn put(
             caps.thumb_wheel.ok_or_else(missing)?;
             settings.invert_thumb_wheel = Some(*b);
         }
+        ("thumbWheel", Input::Text(name)) => {
+            caps.thumb_wheel.ok_or_else(missing)?;
+            steps::check_roll(name)?;
+            settings.thumb_wheel = Some(name.clone());
+        }
+        ("thumbWheel", _) => return Err(format!("{key}: expected a name")),
         ("dpi" | "smartShift", _) => return Err(format!("{key}: expected a number")),
         ("freeSpin" | "hiResScroll" | "invertScroll" | "invertThumbWheel", _) => {
             return Err(format!("{key}: expected a boolean"));
@@ -153,6 +174,9 @@ pub(crate) fn put_button(
     action: &str,
 ) -> Result<(), String> {
     check_action(action)?;
+    if action.starts_with(SPEED_NEXT) && caps.dpi.is_none() {
+        return Err("this mouse has no dpi".into());
+    }
     let cid = parse_control(control).ok_or_else(|| format!("“{control}” is not a control id"))?;
     let found = caps.controls.iter().find(|c| c.cid == cid);
     if !found.is_some_and(|c| c.settable()) {

@@ -1,0 +1,21 @@
+{
+  "name": "logitech-control",
+  "private": true,
+  "type": "module",
+  "description": "Logitech Control: the applet that sets a Logitech mouse through dashi-logitech.",
+  "scripts": {
+    "dev": "dashi-applet dev",
+    "pack": "dashi-applet pack",
+    "preview": "bun preview/main.tsx",
+    "check": "dashi-applet check && tsc --noEmit && bun ../../scripts/check-design.ts src"
+  },
+  "dependencies": {
+    "@dashios/sdk": "0.10.1-next.9",
+    "@dashios/ui": "0.10.1-next.6",
+    "@mirinjs/metal": "0.1.0-alpha.15",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0"
+  }
+}

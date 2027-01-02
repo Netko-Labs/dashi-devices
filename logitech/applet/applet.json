@@ -1,0 +1,25 @@
+{
+  "id": "dev.netko.logitech-control",
+  "name": "Logitech Control",
+  "version": "0.1.0",
+  "dashi": ">=0.10",
+  "entry": "src/main.tsx",
+  "summary": "Speed, wheel and buttons for Logitech mice.",
+  "description": "Your Logitech mouse from the menu bar: what each button and the thumb wheel do, the pointer’s speed, how the wheel scrolls, which computer it talks to, and its battery. It needs the dashi-logitech driver. Logitech’s own software isn’t needed, and the mouse gets its buttons back when the driver is removed.",
+  "author": {
+    "name": "Netko Labs",
+    "url": "https://github.com/Netko-Labs"
+  },
+  "license": "MIT",
+  "source": "https://github.com/Netko-Labs/dashi-devices",
+  "categories": ["hardware"],
+  "permissions": ["hardware.mice", "notifications"],
+  "icon": "assets/icon.svg",
+  "screenshots": [
+    "screenshots/buttons-dark.png",
+    "screenshots/buttons-light.png",
+    "screenshots/pointer-dark.png",
+    "screenshots/device-dark.png",
+    "screenshots/popover-dark.png"
+  ]
+}

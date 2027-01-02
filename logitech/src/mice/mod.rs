@@ -2,7 +2,7 @@
 //! Unifying receiver's paired mice, and mice on Bluetooth. DPI, SmartShift,
 //! the wheel, the thumb wheel, Easy-Switch, the battery, and buttons
 //! diverted to an action the shell carries out (the gesture button is
-//! Overview). From a fixed allowlist: never firmware, pairing, onboard
+//! Overview), as the thumb wheel is once it is given one. From a fixed allowlist: never firmware, pairing, onboard
 //! memory or a persistent setting. Written from Logitech's HID++ documents
 //! and OpenLogi's recordings (Apache-2.0 OR MIT); no Solaar code (GPL).
 
@@ -24,6 +24,9 @@ mod link;
 mod report;
 mod session;
 mod settings;
+mod steps;
+#[cfg(test)]
+mod steps_tests;
 mod store;
 #[cfg(test)]
 mod tests;

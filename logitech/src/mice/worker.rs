@@ -15,6 +15,7 @@ use super::features::{Feature, pairing_sub};
 use super::known::{Queue, View};
 use super::report::DIRECT;
 use super::session::Session;
+use super::steps::Turned;
 use super::store::key_of;
 
 mod input;
@@ -34,6 +35,7 @@ pub(super) struct Live {
     silent: bool,
     diverted: Diverted,
     held: Vec<u16>,
+    turned: Turned,
 }
 
 pub(super) struct Worker<'a> {
@@ -142,6 +144,7 @@ impl Worker<'_> {
             mouse: probed.ok().flatten(),
             diverted: Diverted::default(),
             held: Vec::new(),
+            turned: Turned::default(),
         };
         if let Some(mouse) = live.mouse.as_mut() {
             let settings = self

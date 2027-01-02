@@ -15,7 +15,9 @@ fn parse_value(text: &str) -> Input {
     match text {
         "on" | "true" => Input::Bool(true),
         "off" | "false" => Input::Bool(false),
-        _ => text.parse().map_or(Input::Int(-1), Input::Int),
+        _ => text
+            .parse()
+            .map_or_else(|_| Input::Text(text.to_owned()), Input::Int),
     }
 }
 

@@ -126,13 +126,31 @@ impl Wheel {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct ThumbWheel {
     pub(crate) inverted: bool,
+    /// The increments a whole turn sends while diverted.
+    pub(crate) turn: u16,
+    /// Rotation above 0 is forward (or right), rather than back (or left).
+    pub(crate) forward_positive: bool,
 }
 
 impl ThumbWheel {
-    pub(crate) fn from_reply(reply: &[u8; 16]) -> Self {
+    /// For a mouse that doesn't say: what an MX Master's wheel sends.
+    const TURN: u16 = 120;
+
+    /// 0x2150 function 1, `[mode, inverted]`, and function 0,
+    /// `[native resolution ×2, diverted resolution ×2, direction, …]`.
+    pub(crate) fn from_reply(status: &[u8; 16], info: &[u8; 16]) -> Self {
+        let turn = u16::from_be_bytes([info[2], info[3]]);
         Self {
-            inverted: reply[1] & 0x01 != 0,
+            inverted: status[1] & 0x01 != 0,
+            turn: if turn == 0 { Self::TURN } else { turn },
+            forward_positive: info[4] & 0x01 != 0,
         }
+    }
+
+    /// A report's rotation, forward above 0.
+    pub(crate) fn forward(&self, rotation: i16) -> i32 {
+        let by = i32::from(rotation);
+        if self.forward_positive { by } else { -by }
     }
 }
 

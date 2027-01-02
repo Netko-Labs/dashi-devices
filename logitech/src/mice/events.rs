@@ -1,9 +1,10 @@
 //! What a mouse says of its own accord, decoded: a diverted button pressed
 //! or let go (the list of those held now, 0x1B04 event 0), the pointer's
-//! movement while one of them is held (event 1), a receiver's connection
-//! notice (0x41), the mouse waking or reconnecting (0x1D4B), the battery.
-//! Only diverted buttons are reported at all: an ordinary click or the
-//! pointer's movement never reaches this module.
+//! movement while one of them is held (event 1), the thumb wheel's rotation
+//! while it is diverted (0x2150 event 0), a receiver's connection notice
+//! (0x41), the mouse waking or reconnecting (0x1D4B), the battery. Only what
+//! is diverted is reported at all: an ordinary click, the pointer's movement
+//! or a scroll never reaches this module.
 
 use super::device::Mouse;
 use super::features::Feature;
@@ -15,6 +16,8 @@ pub(crate) enum Event {
     Held(Vec<u16>),
     /// Movement while a button with raw XY is held.
     Moved { dx: i16, dy: i16 },
+    /// The diverted thumb wheel turned, in its own increments and direction.
+    Rolled(i16),
     /// A receiver's device connected (online) or lost its link.
     Link { device: u8, online: bool },
     /// The mouse woke or reconnected and forgot what was set.
@@ -56,6 +59,7 @@ pub(crate) fn decode(mouse: &Mouse, report: &Report) -> Option<Event> {
             dx: i16::from_be_bytes([p[0], p[1]]),
             dy: i16::from_be_bytes([p[2], p[3]]),
         }),
+        (Feature::ThumbWheel, 0) => Some(Event::Rolled(i16::from_be_bytes([p[0], p[1]]))),
         // Status 1: a reconnection, with the device's settings to send again.
         (Feature::WirelessStatus, 0) if p[0] == 1 => Some(Event::Reconfigure),
         (Feature::UnifiedBattery, 0) => Some(Event::Battery {
